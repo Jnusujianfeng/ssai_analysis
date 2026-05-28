@@ -1,0 +1,16 @@
+[project]
+name = "ssai-analysis"
+version = "0.1.0"
+description = "SSAI Data Analysis Platform"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

@@ -1,0 +1,30 @@
+name: MR Manager — Auto Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: MR Manager — AI Code Review
+        uses: anthropics/claude-code-review@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Review effort: medium (balanced between depth and speed)
+          review-effort: medium
+          # Focus areas for SSAI platform
+          review-categories: correctness, security, performance, style

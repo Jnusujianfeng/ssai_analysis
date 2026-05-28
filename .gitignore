@@ -34,6 +34,9 @@ dist/
 data/raw/
 reports/exports/*
 
+# SQLite dev database
+*.db
+
 # OS
 .DS_Store
 Thumbs.db

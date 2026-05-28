@@ -3,6 +3,8 @@ fastapi==0.111.0
 uvicorn[standard]==0.29.0
 pydantic==2.7.0
 pydantic-settings==2.3.0
+aiosqlite==0.20.0
+greenlet==3.0.3
 
 # Database
 sqlalchemy==2.0.30
@@ -31,6 +33,8 @@ python-dateutil==2.9.0
 loguru==0.7.2
 python-jose[cryptography]==3.3.0
 httpx==0.27.0
+tenacity==8.2.3
+jinja2==3.1.3
 
 # Testing
 pytest==8.1.0
